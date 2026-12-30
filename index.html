@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#850f21">
+<title>元旦大冒险 · 元旦快乐</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;font:16px/1.5 -apple-system,"PingFang SC","Microsoft Yahei",sans-serif;color:#ffebbc;background:radial-gradient(ellipse at 50% 38%,#da3430,#a40f21 55%,#66091d);display:flex;flex-direction:column;align-items:center}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.06' d='M0 0h140v140H0z'/%3E%3C/svg%3E")}
+#sky,#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}#confetti{z-index:5}header,main,footer{position:relative}header{display:flex;align-items:center;justify-content:space-between;width:min(100%,1080px);padding:calc(20px + env(safe-area-inset-top)) 5% 8px}button,textarea{font:inherit;color:inherit}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;background:none;min-height:44px;touch-action:manipulation}button:active{transform:translateY(2px)}button svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.pill{padding:0 16px;background:#66071e50;border:1px solid #ffe3a968;border-radius:40px;font-size:14px}main{width:min(91%,740px);margin:auto;text-align:center;padding:20px 0}h1,#result,.serif{font-family:"Songti SC",STSong,"Noto Serif CJK SC",serif;font-weight:900}h1{font-size:clamp(40px,11vw,68px);letter-spacing:.09em;text-indent:.09em;line-height:1.25;margin:4px 0 22px;color:#ffedbb;text-shadow:0 4px 0 #8c1021,0 7px 16px #801721}.year{font:bold 21px Georgia;letter-spacing:.25em;display:flex;align-items:center;justify-content:center;gap:12px;color:#ffdb8a}.year:before,.year:after{content:'';height:1px;width:56px;background:currentColor}
+.ticket{position:relative;border:3px solid #ffc668;border-radius:24px;background:linear-gradient(130deg,#fff7de,#ffebc2);color:#a32922;box-shadow:0 7px 0 #a34122,0 17px 32px #64031b69;overflow:hidden;padding:24px 22px 0;isolation:isolate}.ticket:before{content:"";position:absolute;inset:7px;border-radius:16px;border:1px solid #d9904d;pointer-events:none}.label{font-size:13px;letter-spacing:4px;font-weight:bold;color:#aa4b2a}.label:before,.label:after{content:" ✦ ";color:#d59844}#result{font-size:clamp(42px,11vw,69px);line-height:1.24;letter-spacing:.04em;display:grid;place-items:center;min-height:clamp(125px,20svh,205px);padding:8px 0 22px;overflow-wrap:anywhere;color:#a81721;white-space:pre-wrap}#result.long{font-size:clamp(26px,7vw,38px)}#result.xl{font-size:22px}.land{display:block;width:calc(100% + 44px);margin:-44px -22px 0;position:relative;z-index:-1}.stub{padding:14px 0 17px;border-top:1px dashed #c18450;display:flex;justify-content:space-around;align-items:center;font-size:14px;color:#883c29}.stub b{font:700 20px Georgia;margin:0 4px;color:#a7191c}.stub i{height:16px;width:1px;background:#d9a370}
+#draw{width:86%;border-radius:60px;background:linear-gradient(#ffedb8,#ffc15e);color:#8d161a;font-size:22px;letter-spacing:3px;font-weight:bold;border:2px solid #ffe8a7;box-shadow:0 5px #d57735,0 11px 20px #6f071952;min-height:62px;margin:29px auto 21px}#draw svg{width:24px}.tools{display:flex;justify-content:center;align-items:center;gap:23px;font-size:14px}.tools label{display:flex;align-items:center;gap:8px;cursor:pointer}input{appearance:none;margin:0;width:36px;height:21px;border-radius:22px;background:#660819;border:1px solid #ffd48790;padding:2px;cursor:pointer}input:before{content:'';display:block;background:#fff3d5;border-radius:50%;width:15px;height:15px}input:checked{background:#ffcd71}input:checked:before{transform:translateX(15px);background:#9e1721}footer{padding:8px 0 calc(20px + env(safe-area-inset-bottom));font:12px Georgia;letter-spacing:4px;color:#ffdf99}
+dialog{margin:auto;width:min(92%,500px);max-height:90svh;border:2px solid #f2bd6b;padding:22px;border-radius:24px;background:#fff6de;color:#722420}dialog::backdrop{background:#30000ac4;backdrop-filter:blur(4px)}h2,.row{display:flex;align-items:center;justify-content:space-between;margin:0;gap:8px}dialog p,small{font-size:14px;color:#865036}textarea{resize:vertical;width:100%;border:1px solid #e6b47c;outline-color:#b62524;border-radius:14px;padding:13px;background:#fffdf6;height:29svh}dialog .ok{background:#ae1b25;color:#fff6de;border-radius:14px;padding:10px 20px;font-weight:bold}dialog button{font-size:15px}.close{font-size:26px;width:44px}#list{overflow-wrap:anywhere;max-height:50svh;overflow:auto}#list div{padding:10px;border-bottom:1px dashed #ddaa77}#list b{display:inline-block;width:50px;color:#c87942}button:disabled{opacity:.65}#note{font-size:13px;margin:0;text-align:center}#note:empty{display:none}#alert{position:fixed;bottom:15%;background:#410813;color:white;z-index:8;border-radius:20px;padding:10px 20px;max-width:90%}#alert:empty{display:none}
+@media(max-height:700px){main{padding:6px 0}#result{min-height:110px}h1{margin-bottom:12px}#draw{margin:19px auto 10px}footer{display:none}}
+main{padding:8px 0}#result{font-size:clamp(44px,13vw,104px);min-width:0;grid-template-columns:minmax(0,1fr);text-wrap:balance;padding:18px 0 26px}#result.long{font-size:clamp(32px,9vw,66px)}#result.xl{font-size:clamp(25px,7.2vw,52px);line-height:1.35}
+.land{max-height:113px;margin-top:-25px}.land{width:calc(100% + 44px)}#clock:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:4px auto 30px}#time{font:700 clamp(25px,7vw,40px) monospace;font-variant-numeric:tabular-nums}#clock button{border-radius:22px;background:#ffe0a5;padding:0 12px;font-size:15px}#clock #go{color:#fff6df;background:#ac1723}#tip:not(:empty){margin:0 auto 26px;font-size:16px;color:#83331d}#draw{max-width:480px}#list b{width:42px}h1{font-size:clamp(38px,10vw,60px);margin-bottom:14px}
+</style>
+<div id="sky" aria-hidden="true"></div><div id="confetti" aria-hidden="true"></div>
+<header><button class="pill" id="historyBtn"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l3 2"/></svg>抽签记录</button>
+<button class="pill" id="edit"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>挑战清单</button></header>
+<main>
+<div class="year">✦ 2027 ✦</div><h1>元旦大冒险</h1>
+<section class="ticket">
+<div class="label" id="label">新年第一签</div>
+<div id="result" aria-live="polite">好运开场</div>
+<div id="tip"></div><div id="clock" hidden><strong id="time"></strong><button id="go"></button><button id="restart">重置</button></div>
+<svg class="land" preserveAspectRatio="none" viewBox="0 0 500 111" aria-hidden="true">
+<defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffb247"/><stop offset="1" stop-color="#e83d2a"/></linearGradient><pattern id="waves" width="26" height="14" patternUnits="userSpaceOnUse"><path d="M0 14Q13 -10 26 14M4 14Q13 -3 22 14M8 14Q13 5 18 14" stroke="#ffcf75" fill="none" opacity=".46"/></pattern></defs>
+<circle cx="250" cy="80" r="40" fill="url(#sun)"/>
+<g fill="none" stroke="#df973b" stroke-width="2" stroke-linecap="round"><path d="M28 32h82c25 0 20-25 5-25-14 0-13 17-2 15h-8c-2-12-20-13-25 0H42m98 31h65m175-15h93m-65-10h33c18 0 15-21 3-21-10 0-11 11-5 13h-11m-114 36h52"/><path d="M153 18l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM356 16l2 5 6 2-6 2-2 5-2-5-6-2 6-2z" fill="#ffd679"/></g>
+<path fill="#f8bc66" d="M0 37Q50 14 127 56T280 79Q312 42 379 63T500 20V111H0"/>
+<path fill="#ed6741" d="M0 65Q55 91 110 62T230 93Q291 95 353 58T500 84V111H0"/>
+<path id="hill" fill="#bb2929" d="M0 50C90 38 72 116 186 88S315 128 405 74Q463 34 500 55V111H0"/>
+<path fill="url(#waves)" d="M0 50C90 38 72 116 186 88S315 128 405 74Q463 34 500 55V111H0"/>
+<path d="M0 50C90 38 72 116 186 88S315 128 405 74Q463 34 500 55" stroke="#ffdc87" stroke-width="3" fill="none"/>
+</svg>
+<div class="stub"><span>签池 <b id="total"></b> 签</span><i></i><span>已抽 <b id="count"></b> 次</span><i></i><span id="left"></span></div>
+</section>
+<button id="draw"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-4-4 4 4-4 4M3 18h2q3 0 5-4m4-5q2-3 4-3h3m-4-4 4 4-4 4"/></svg><span id="action">抽取挑战</span></button>
+<div class="tools"><label><input type="checkbox" id="unique">同号不重复</label><button id="reset"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>重开一轮</button></div><div style="font-size:13px">自愿参与，随时可换签</div><p id="note"></p>
+</main>
+<footer>✧ HAPPY NEW YEAR ✧</footer>
+<dialog id="bank"><h2>挑战清单<button class="close" aria-label="关闭">×</button></h2><p>每行一项，按顺序编号。相同内容可以占多张签。</p><textarea id="words" aria-label="挑战清单" placeholder="每行一个挑战"></textarea><div class="row"><small id="size"></small><button id="sample">恢复默认</button><button id="clear">清空输入</button></div><p>签池保存在当前浏览器，修改签池后将开始新一轮。</p><div class="row"><button class="cancel">取消</button><button id="save" class="ok">保存签池</button></div></dialog>
+<dialog id="log"><h2>本轮抽签记录<button class="close" aria-label="关闭">×</button></h2><p id="desc"></p><div id="list"></div></dialog>
+<div id="alert" role="status"></div>
+<script>
+const $=id=>document.getElementById(id),sample=`模仿某老师20秒
+用深情的语气朗读一遍《燕歌行》
+用深情的语气朗诵《追忆似水年华》
+对着椅子激情辩论20秒
+模仿班级同学20秒
+用极其激动的语气介绍一块橡皮
+用机器人的语气和同学对话20秒
+对着黑板发表获奖感言
+说出学校食堂的三个优点
+120秒内和勤肃楼大门合影并返回
+对一位不在场老师说新年快乐并合照
+对着一个同学做5个俯卧撑
+原地深蹲10次
+原地转5圈后走直线
+金鸡独立15秒
+做5次开合跳
+绕口令
+做5个俯卧撑
+原地深蹲10次
+双手举书深蹲5次
+给Sally买一杯咖啡
+免除惩罚！
+抱头深蹲5次
+邀请一位同学背对背石头剪刀布，胜者可免除惩罚
+原地深蹲10次
+模仿班级同学20秒
+模仿某老师20秒
+让一位同学代替惩罚
+做5个俯卧撑
+原地深蹲10次
+原地转5圈后走直线
+绕口令
+说出一位异性的3个优点`
+const split=s=>s.split(/\r?\n/).map(x=>x.trim().replace(/^\d+[.、．]\s*/,'')).filter(Boolean)
+let tick,seconds=0,remaining=0,end=0,running=false
+function renderClock(){
+ $('time').textContent=remaining?String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0'):'时间到！'
+ $('go').textContent=running?'暂停':remaining===seconds?'开始计时':remaining?'继续':'再来一次'
+}
+function initClock(t){
+ clearInterval(tick);running=false;seconds=remaining=t;$('clock').hidden=!t;renderClock()
+}
+function step(){
+ remaining=Math.max(0,Math.ceil((end-Date.now())/1000))
+ if(!remaining){clearInterval(tick);running=false;burst()}
+ renderClock()
+}
+$('go').onclick=()=>{
+ if(running){clearInterval(tick);running=false;step();return}
+ if(!remaining)remaining=seconds
+ end=Date.now()+remaining*1000;running=true;renderClock();tick=setInterval(step,100)
+}
+$('restart').onclick=()=>initClock(seconds)
+const numbers=()=>state.bank.map((_,i)=>i)
+let state={bank:split(sample),log:[],unique:true},busy=false,timer
+try{let v=JSON.parse(localStorage.getItem('dare2027-v1'));if(v?.bank?.length&&Array.isArray(v.log))state=v}catch{}
+const remain=()=>{const seen=new Set(state.log);return numbers().filter(x=>!seen.has(x))}
+function message(s){$('alert').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('alert').textContent='',2500)}
+function refresh(){
+ let n=state.log.length,l=remain().length,w=n?state.bank[state.log[n-1]]:'好运开场'
+ $('result').textContent=w;$('result').className=w.length>10?'xl':w.length>5?'long':''
+ $('label').textContent=n?'挑战 '+String(state.log[n-1]+1).padStart(2,'0'):'新年第一签'
+ initClock(Number(w.match(/(\d+)秒/)?.[1]||0))
+ $('tip').textContent=w==='绕口令'?'试试这句：四是四，十是十，十四是十四，四十是四十。':w.includes('合影')?'不赶路，时间不够可直接换签。':w.includes('合照')?'请先征得对方同意。':w.includes('转5圈')?'请留出空间，头晕就停下。':''
+ $('total').textContent=state.bank.length;$('count').textContent=n;$('left').textContent=state.unique?'剩余 '+l+' 签':'可重复'
+ $('unique').checked=state.unique;$('action').textContent=state.unique&&!l?'新一轮 · 抽签':n?'再抽一个':'抽取挑战'
+ try{localStorage.setItem('dare2027-v1',JSON.stringify(state))}catch{$('note').textContent='本机存储不可用，请保留签池副本'}
+}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches
+function burst(){
+ if(still||!Element.prototype.animate)return
+ for(let i=0;i<58;i++){let e=document.createElement('i'),a=Math.random()*6.28,r=100+Math.random()*320
+ e.style.cssText='position:absolute;width:7px;height:13px;left:50%;top:53%;background:'+['#ffcf5b','#fffbcb','#fd6755','#ffb199'][i%4]
+ $('confetti').append(e);e.animate([{opacity:1},{transform:'translate('+Math.cos(a)*r+'px,'+(Math.sin(a)*r-80)+'px) rotate(290deg)',offset:.65,opacity:1},{transform:'translate('+Math.cos(a)*r*1.2+'px,'+(Math.sin(a)*r+80)+'px) rotate(490deg)',opacity:0}],900+Math.random()*600).onfinish=()=>e.remove()
+ }
+}
+function draw(){
+ if(busy||document.querySelector('dialog[open]'))return
+ let pool=state.unique?remain():numbers()
+ if(!pool.length){state.log=[];pool=numbers()}
+ let w=pool[Math.floor(Math.random()*pool.length)];state.log.push(w);refresh();burst()
+ if(!still&&$('result').animate)$('result').animate([{transform:'scale(.5)',opacity:0},{transform:'scale(1.08)',offset:.7},{transform:'scale(1)',opacity:1}],410)
+ busy=true;setTimeout(()=>busy=false,410)
+}
+$('draw').onclick=draw
+$('unique').onchange=e=>{state.unique=e.target.checked;refresh()}
+$('reset').onclick=()=>{if(!state.log.length||confirm('清空本轮记录并重新开始？签池会保留。')){state.log=[];refresh();message('新一轮已就绪')}}
+function update(){let n=split($('words').value).length;$('size').textContent=n+' 张签';$('save').disabled=!n}
+$('edit').onclick=()=>{$('words').value=state.bank.join('\n');update();$('bank').showModal()}
+$('words').oninput=update
+$('sample').onclick=()=>{$('words').value=split(sample).join('\n');update()}
+$('clear').onclick=()=>{$('words').value='';update();$('words').focus()}
+$('save').onclick=()=>{let a=split($('words').value);if(!a.length)return;if(JSON.stringify(a)!==JSON.stringify(state.bank)){state.bank=a;state.log=[]}refresh();$('bank').close();message('当前签池共 '+a.length+' 张签')}
+$('historyBtn').onclick=()=>{let n=state.log.length;$('list').replaceChildren();$('desc').textContent=n?'共抽取 '+n+' 次，最新结果在前':'还没有记录，抽一个试试吧！';state.log.slice().reverse().forEach((w,i)=>{let d=document.createElement('div'),b=document.createElement('b');b.textContent='#'+(n-i);d.append(b,'第 '+(w+1)+' 号 · '+state.bank[w]);$('list').append(d)});$('log').showModal()}
+document.querySelectorAll('.close,.cancel').forEach(b=>b.onclick=()=>b.closest('dialog').close())
+document.onkeydown=e=>{if(e.code==='Space'&&!document.querySelector('dialog[open]')&&e.target===document.body){e.preventDefault();if(!e.repeat)draw()}}
+let sky=''
+for(let [x,y,size] of [[5,20,27],[94,13,21],[87,81,26],[9,70,18]]){
+ sky+='<svg style="position:absolute;left:'+x+'%;top:'+y+'%;width:clamp(145px,'+size+'vw,360px);transform:translate(-50%,-50%);opacity:.59" viewBox="-110 -110 220 220">'
+ for(let i=0;i<36;i++){let r=55+Math.random()*35;sky+='<g transform="rotate('+i*10+')"><path d="M0 18V'+r+'" stroke="#ffc466" stroke-width="'+(i%2?.7:1.55)+'" stroke-dasharray="2 3 19 3 28 4"/><circle cy="'+(r+6)+'" r="1.7" fill="#fff0a2"/></g>'}
+ sky+='</svg>'
+}
+for(let i=0;i<65;i++)sky+='<span style="position:absolute;left:'+Math.random()*99+'%;top:'+Math.random()*100+'%;font-size:'+(5+Math.random()*12)+'px;color:#ffdf8d;opacity:.6">'+(i%4?'·':'✦')+'</span>'
+$('sky').innerHTML=sky;refresh()
+</script></html>
